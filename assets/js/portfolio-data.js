@@ -1,9 +1,3 @@
-/* Add real project content here. Each entry supports any number of images:
-   'drawing-1': { title: 'Project title', images: [
-     { src: 'assets/images/drawing/project-01/01.jpg', alt: '이미지 설명' }
-   ] }
-   Image paths are relative to the HTML page. No sample artwork is loaded.
-*/
 window.portfolioMarketing = {
   title: 'CONTENTS MARKETING',
   cardTitle: 'SK플래닛 주관: 부산 관광 콘텐츠 / 서비스 / 마케팅',

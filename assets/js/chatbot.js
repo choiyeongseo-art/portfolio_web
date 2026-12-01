@@ -74,7 +74,8 @@
     if (!Object.hasOwn(data.nodes, id)) return;
     if (label) add('user', label);
     state.node = id;
-    if (id !== 'home') add('bot', data.nodes[id].answer);
+    const answer = data.nodes[id].answer;
+    if (id !== 'home' && answer) add('bot', answer);
     save(); render();
   }
   function render() {

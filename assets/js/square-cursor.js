@@ -12,7 +12,12 @@
   cursor.setAttribute('aria-hidden', 'true');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  document.body.append(canvas, cursor);
+  const layer = document.createElement('div');
+  layer.className = 'square-cursor-layer';
+  layer.append(canvas, cursor);
+  document.body.append(layer);
+  const supportsPopover = typeof layer.showPopover === 'function';
+  let activeModal = null;
 
   // Fixed storage: no particle creation, filtering or layout reads in the frame loop.
   const count = 32;
@@ -80,13 +85,32 @@
     ctx.clearRect(0, 0, width, height);
   }
   function state(target) {
-    if (!target || !target.closest || target.closest(editable) || target.closest('iframe')) {
+    if ((!supportsPopover && activeModal) || !target || !target.closest || target.closest(editable) || target.closest('iframe')) {
       hide(); return false;
     }
     const link = target.closest(interactive);
     cursor.classList.toggle('is-link', !!link && !link.matches(':disabled,[aria-disabled="true"]') && !link.closest('[inert]'));
     return true;
   }
+  // Modal dialogs paint above the document regardless of z-index.
+  function syncModal() {
+    const modals = document.querySelectorAll('dialog:modal');
+    const modal = modals[modals.length - 1] || null;
+    if (modal === activeModal) return;
+    activeModal = modal;
+    if (supportsPopover) {
+      if (layer.matches(':popover-open')) layer.hidePopover();
+      if (modal) {
+        layer.setAttribute('popover', 'manual');
+        layer.showPopover();
+      } else {
+        layer.removeAttribute('popover');
+      }
+    }
+    if (visible) state(document.elementFromPoint(x, y));
+  }
+  const modalObserver = new MutationObserver(syncModal);
+  modalObserver.observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['open']});
   function schedule() {
     if (!frame) frame = requestAnimationFrame(draw);
   }
