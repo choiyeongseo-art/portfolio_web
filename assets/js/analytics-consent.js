@@ -36,28 +36,22 @@
     </div>
   `;
 
-  const settings = document.createElement("button");
-  settings.type = "button";
-  settings.className = "analytics-consent-settings";
-  settings.textContent = "쿠키 설정";
-  settings.setAttribute("aria-controls", "analytics-consent");
   toast.id = "analytics-consent";
 
-  function showSettings(show) {
-    toast.hidden = !show;
-    settings.hidden = show;
-    settings.setAttribute("aria-expanded", String(show));
+  function updateVisibility() {
+    toast.hidden = location.hash !== "#cookie-settings" &&
+      (choice === "granted" || choice === "denied");
   }
 
-  settings.addEventListener("click", () => {
-    showSettings(true);
-    toast.querySelector("button").focus();
-  });
+  window.addEventListener("hashchange", updateVisibility);
 
   toast.querySelectorAll("[data-analytics-choice]").forEach((button) => {
     button.addEventListener("click", () => {
       choice = button.dataset.analyticsChoice;
       try { localStorage.setItem(key, choice); } catch {}
+      if (location.hash === "#cookie-settings") {
+        history.replaceState(history.state, "", location.pathname + location.search);
+      }
       if (choice === "granted") {
         enableAnalytics();
       } else if (analyticsLoaded) {
@@ -70,12 +64,11 @@
         location.reload();
         return;
       }
-      showSettings(false);
-      settings.focus();
+      updateVisibility();
     });
   });
 
-  document.body.append(toast, settings);
-  showSettings(choice !== "granted" && choice !== "denied");
+  document.body.append(toast);
+  updateVisibility();
   if (choice === "granted") enableAnalytics();
 })();

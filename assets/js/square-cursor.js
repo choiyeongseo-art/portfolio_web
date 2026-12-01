@@ -18,7 +18,9 @@
   const count = 32;
   const trailX = new Float64Array(count);
   const trailY = new Float64Array(count);
-  const color = getComputedStyle(root).getPropertyValue('--pf-accent').trim() || '#00dfff';
+  const cursorStyle = getComputedStyle(root);
+  const color = cursorStyle.getPropertyValue('--cursor-color').trim() || '#00dfff';
+  const edgeColor = cursorStyle.getPropertyValue('--cursor-trail-edge').trim() || '#c7fbff';
   // Sixteen pre-rendered organic silhouettes: glow is never recalculated per frame.
   const variants = 16, tile = 64;
   const glow = document.createElement('canvas');
@@ -45,7 +47,7 @@
     glowCtx.closePath();
     glowCtx.fillStyle = color; glowCtx.shadowColor = color; glowCtx.shadowBlur = 10;
     glowCtx.fill();
-    glowCtx.shadowBlur = 0; glowCtx.strokeStyle = '#c7fbff'; glowCtx.lineWidth = .7; glowCtx.stroke();
+    glowCtx.shadowBlur = 0; glowCtx.strokeStyle = edgeColor; glowCtx.lineWidth = .7; glowCtx.stroke();
     glowCtx.restore();
   }
   let morph = 0;

@@ -14,88 +14,73 @@
     const node = el('button', '', label); node.type = 'button';
     node.addEventListener('click', action); return node;
   };
-  const launcher = button('챗봇 안내', () => setOpen(panel.hidden));
+  const launcher = button('', () => setOpen(panel.hidden));
   launcher.className = 'chat-launcher';
+  launcher.setAttribute('aria-label', '챗봇 안내');
+  const launcherIcon = el('img');
+  launcherIcon.src = new URL('../images/common/naru-chat-robot.svg', script.src);
+  launcherIcon.alt = '';
+  launcherIcon.width = 48;
+  launcherIcon.height = 48;
+  launcher.append(launcherIcon);
   launcher.setAttribute('aria-controls', 'dashboard-chatbot');
   launcher.setAttribute('aria-expanded', 'false');
   const panel = el('section', 'chat-panel'); panel.id = 'dashboard-chatbot';
   panel.hidden = true; panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', '포트폴리오 안내 챗봇');
   const header = el('header', 'chat-header');
-  const heading = el('div');
   const title = el('h2', '', '포트폴리오 안내');
-  const subtitle = el('p', '', '안내를 준비 중입니다.');
-  heading.append(title, subtitle);
   const close = button('닫기 ×', () => setOpen(false));
-  header.append(heading, close);
+  header.append(title, close);
   const log = el('div', 'chat-log');
+  log.hidden = true;
   log.setAttribute('role', 'log'); log.setAttribute('aria-label', '대화 내용'); log.setAttribute('aria-live', 'polite');
   const options = el('div', 'chat-options');
-  options.setAttribute('aria-label', '다음 선택지');
+  options.setAttribute('aria-label', '안내 메뉴');
   const navigation = el('nav', 'chat-navigation');
-  navigation.setAttribute('aria-label', '대화 이동');
+  navigation.setAttribute('aria-label', '대화 관리');
   const inputForm = el('form', 'chat-input');
   const input = el('input'); input.type = 'text'; input.maxLength = 300;
-  input.placeholder = '프로젝트, 콘텐츠, 성과 등을 입력';
+  input.placeholder = '프로젝트로 이동할래';
   input.setAttribute('aria-label', '질문 입력');
-  const send = el('button', '', '전송'); send.type = 'submit'; send.disabled = true;
+  const send = el('button'); send.type = 'submit'; send.disabled = true;
+  send.setAttribute('aria-label', '전송');
+  send.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 2 9.5 14.5M22 2l-8 20-4.5-7.5L2 10l20-8Z"/></svg>';
   inputForm.append(input, send);
-  const note = el('p', 'chat-note', '등록된 안내만 제공 · 대화는 현재 탭에서 유지됩니다.');
-  panel.append(header, log, options, navigation, inputForm, note);
+  panel.append(header, log, options, navigation, inputForm);
   document.body.append(launcher, panel);
   let data, state, refreshing = false, lastFetched = -Infinity;
-  const HINT_KEY = 'portfolio-chatbot:hint-seen';
-  const hint = el('aside', 'chat-hint'); hint.hidden = true;
-  hint.setAttribute('aria-label', '챗봇 이용 안내');
-  const hintOpen = button('궁금한 점을 물어보세요!', () => setOpen(true));
-  hintOpen.className = 'chat-hint-open';
-  hintOpen.append(el('span', '', '포트폴리오와 콘텐츠를 안내해 드립니다.'));
-  const hintClose = button('×', dismissHint); hintClose.className = 'chat-hint-close';
-  hintClose.setAttribute('aria-label', '안내 말풍선 닫기'); hint.append(hintOpen,hintClose);
-  document.body.append(hint);
-  function dismissHint() {
-    hint.hidden = true;
-    try { sessionStorage.setItem(HINT_KEY,'1'); } catch { /* Hint remains optional. */ }
-  }
-  setTimeout(() => {
-    let seen = false;
-    try { seen = sessionStorage.getItem(HINT_KEY) === '1'; } catch { /* Still allow an optional hint. */ }
-    if (!seen && panel.hidden) {
-      hint.hidden = false;
-      try { sessionStorage.setItem(HINT_KEY,'1'); } catch { /* No persistence available. */ }
-      setTimeout(() => { hint.hidden = true; },12000);
-    }
-  },1400);
   function save() {
     try { sessionStorage.setItem(KEY, JSON.stringify(state)); }
-    catch { note.textContent = '브라우저 저장소를 사용할 수 없어 새로고침 시 대화 유지가 제한됩니다.'; }
+    catch { /* The current conversation is still available in memory. */ }
   }
   function setOpen(open) {
-    if (open) dismissHint();
     panel.hidden = !open; launcher.setAttribute('aria-expanded', String(open));
     if (state) { state.open = open; save(); }
     if (open) { input.focus(); log.scrollTop = log.scrollHeight; } else launcher.focus();
     if (open && data) refreshData();
   }
-  function fresh() { return {version:data.version, node:'home', history:[], messages:[{role:'bot', text:data.nodes.home.answer}], open:!panel.hidden}; }
+  function fresh() { return {version:data.version, node:'home', messages:[], open:!panel.hidden}; }
   function restore() {
     try {
       const s = JSON.parse(sessionStorage.getItem(KEY));
       if (s?.version === data.version && Object.hasOwn(data.nodes,s.node) && typeof s.open === 'boolean' &&
-          Array.isArray(s.history) && s.history.length <= 100 && s.history.every(id => Object.hasOwn(data.nodes,id)) &&
           Array.isArray(s.messages) && s.messages.length <= 100 && s.messages.every(m => ['bot','user'].includes(m.role) && typeof m.text === 'string' && m.text.length <= 3000)) return s;
     } catch { /* Missing, corrupt or unavailable session: start at the menu. */ }
     return fresh();
   }
   function add(role, text) { state.messages.push({role,text}); state.messages = state.messages.slice(-100); }
-  function visit(id, label, remember = true) {
+  function visit(id, label) {
     if (!Object.hasOwn(data.nodes, id)) return;
     if (label) add('user', label);
-    if (remember && state.node !== id) state.history = [...state.history, state.node].slice(-100);
-    state.node = id; add('bot', data.nodes[id].answer); save(); render();
+    state.node = id;
+    if (id !== 'home') add('bot', data.nodes[id].answer);
+    save(); render();
   }
   function render() {
-    log.replaceChildren(...state.messages.map(m => el('p', 'chat-message chat-message--' + m.role, m.text)));
+    const messages = state.messages.filter(m => m.role !== 'bot' || m.text !== data.nodes.home.answer);
+    log.hidden = !messages.length;
+    log.replaceChildren(...messages.map(m => el('p', 'chat-message chat-message--' + m.role, m.text)));
     options.replaceChildren();
     const node = data.nodes[state.node];
     const file = location.pathname.split('/').pop() || 'index.html';
@@ -120,12 +105,8 @@
       options.append(links);
     }
     navigation.replaceChildren();
-    const back = button(data.controls.back, () => {
-      if (state.history.length) visit(state.history.pop(), data.controls.back, false);
-    }); back.disabled = !state.history.length;
-    navigation.append(back, button(data.controls.home, () => visit('home', data.controls.home)), button(data.controls.reset, () => {
-      try { sessionStorage.removeItem(KEY); } catch { /* Storage may be disabled. */ }
-      state = fresh(); input.value = ''; render();
+    navigation.append(button(data.controls.reset, () => {
+      state = fresh(); input.value = ''; save(); render();
     }));
     log.scrollTop = log.scrollHeight;
   }
@@ -139,7 +120,7 @@
     const matches = Object.entries(data.nodes).map(([id,n]) => ({id,score:Math.max(0,...n.keywords.map(k => normalized.includes(normalize(k)) ? normalize(k).length : 0))})).filter(m => m.score > 0).sort((a,b) => b.score-a.score);
     if (matches.length) visit(matches[0].id, question);
     else {
-      add('user',question); state.history = [...state.history,state.node].slice(-100); state.node = 'home';
+      add('user',question); state.node = 'home';
       add('bot',data.fallback); save(); render();
     }
   });
@@ -160,13 +141,16 @@
     });
     if (data?.version === json.version) return;
     const updated = !!data;
-    data = json; title.textContent = data.title; subtitle.textContent = data.subtitle;
+    data = json; title.textContent = data.title;
     state = updated ? fresh() : restore();
     panel.hidden = !state.open; launcher.setAttribute('aria-expanded', String(state.open));
-    if (updated) {save();note.textContent='새 게시 버전으로 안내가 갱신되었습니다. 대화는 처음부터 시작됩니다.';}
+    if (updated) save();
     send.disabled = false; render();
     } catch {
-      if (!data) subtitle.textContent = '안내 데이터를 불러오지 못했습니다. 새로고침 후 다시 이용해 주시기 바랍니다.';
+      if (!data) {
+        log.hidden = false;
+        log.textContent = '안내를 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.';
+      }
     } finally {refreshing=false;}
   }
   refreshData();

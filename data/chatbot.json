@@ -1,11 +1,9 @@
 {
-  "version": 2,
+  "version": 3,
   "title": "포트폴리오 안내",
   "subtitle": "등록된 페이지와 콘텐츠로 안내하는 도우미",
   "fallback": "등록된 안내를 찾지 못했어요. 아래 메뉴를 선택해주세요.",
   "controls": {
-    "back": "이전으로",
-    "home": "처음으로",
     "reset": "대화 초기화"
   },
   "nodes": {
@@ -18,28 +16,16 @@
       ],
       "buttons": [
         {
-          "label": "포트폴리오 둘러보기",
-          "next": "site_overview"
+          "label": "어바웃",
+          "next": "site_profile"
         },
         {
-          "label": "프로젝트·드로잉",
+          "label": "프로젝트",
           "next": "site_works"
         },
         {
-          "label": "마케팅 아카이브",
-          "next": "site_marketing"
-        },
-        {
-          "label": "오늘 조회수",
-          "next": "today"
-        },
-        {
-          "label": "이번 주 인사이트",
-          "next": "week"
-        },
-        {
-          "label": "자주 묻는 질문",
-          "next": "faq"
+          "label": "드로잉",
+          "next": "site_drawing"
         }
       ]
     },
@@ -215,7 +201,7 @@
       ]
     },
     "site_overview": {
-      "answer": "최영서의 콘텐츠·아트·드로잉 포트폴리오입니다. ABOUT은 소개와 경력, PROJECT는 콘텐츠 마케팅과 게임 아트 등 참여 프로젝트, DRAWING은 드로잉과 제작 과정을 살펴보는 메뉴입니다. 콘텐츠 마케팅 전체는 PROJECT의 첫 번째 항목에서 볼 수 있으며, 홈 상단의 바로가기 버튼으로도 이동할 수 있습니다.",
+      "answer": "최영서의 포트폴리오입니다. 어바웃에서 소개와 경력을, 프로젝트에서 콘텐츠 마케팅과 게임 아트 작업을, 드로잉에서 콘셉트 아트와 스터디를 볼 수 있습니다.",
       "keywords": [
         "포트폴리오",
         "사이트 소개",
@@ -225,16 +211,16 @@
       ],
       "buttons": [
         {
-          "label": "소개·경력",
+          "label": "어바웃",
           "next": "site_profile"
         },
         {
-          "label": "프로젝트·드로잉",
+          "label": "프로젝트",
           "next": "site_works"
         },
         {
-          "label": "마케팅 아카이브",
-          "next": "site_marketing"
+          "label": "드로잉",
+          "next": "site_drawing"
         }
       ],
       "links": [
@@ -245,24 +231,46 @@
       ]
     },
     "site_profile": {
-      "answer": "기획과 시각 표현으로 이야기를 연결하는 최영서의 소개 페이지입니다. 상명대학교 디지털콘텐츠전공, 수상 내역, 실무 경험과 학내외 활동을 정리한 자료입니다. 페이지에 등록된 학적은 2027년 2월 졸업예정, 학점은 4.21 / 4.5입니다.",
+      "answer": "앙금이 맛있는 떡을 보기도 좋게. 콘텐츠를 '맛있어 보이게' 빚는 최영서입니다. About에서 보유 기술, 자격증, 학력, 실무 경험, 활동, 수상, 연구, 교육을 확인할 수 있습니다.",
       "keywords": [
+        "어바웃",
+        "about",
         "자기소개",
         "프로필",
-        "about",
-        "학력",
-        "최영서",
-        "졸업",
-        "학점"
+        "최영서"
       ],
       "buttons": [
         {
-          "label": "실무 경험·수상",
+          "label": "기술·자격증",
+          "next": "about_skills"
+        },
+        {
+          "label": "학력",
+          "next": "about_education"
+        },
+        {
+          "label": "실무 경험",
           "next": "site_experience"
         },
         {
-          "label": "참여 프로젝트",
-          "next": "site_works"
+          "label": "학내외 활동",
+          "next": "about_activities"
+        },
+        {
+          "label": "수상",
+          "next": "about_awards"
+        },
+        {
+          "label": "연구 실적",
+          "next": "about_publications"
+        },
+        {
+          "label": "교육·멘토링",
+          "next": "about_training"
+        },
+        {
+          "label": "연락처·블로그",
+          "next": "about_contact"
         }
       ],
       "links": [
@@ -273,16 +281,14 @@
       ]
     },
     "site_experience": {
-      "answer": "ABOUT에 등록된 주요 경험은 111퍼센트 인턴의 2D 그래픽·게임 기획·Unity 이펙트, 포캣 원화팀 현장실습의 게임 배경 리소스 제작·채색입니다. 2023 BIC Rookie Division EXCELLENCE IN CASUAL 수상 프로젝트는 Spready입니다. 기간과 세부 활동은 ABOUT의 공개 기록을 기준으로 확인 가능한 정보입니다.",
+      "answer": "111퍼센트 인턴으로 2D 그래픽 디자인, 게임 기획, Unity 이펙트 제작을 맡았습니다. 포캣 원화팀 현장실습에서는 헬로키티 스윗파티, 두근두근 레스토랑, 라테일 등 게임의 배경 원화와 리소스 채색에 참여했습니다.",
       "keywords": [
         "경력",
         "인턴",
         "현장실습",
-        "수상",
-        "경험",
+        "실무 경험",
         "111퍼센트",
-        "포캣",
-        "비아이씨 수상"
+        "포캣"
       ],
       "buttons": [
         {
@@ -292,14 +298,16 @@
       ],
       "links": [
         {
-          "label": "경력·수상 확인",
+          "label": "About 실무 경험 보기",
           "href": "about.html"
         }
       ]
     },
     "site_works": {
-      "answer": "PROJECT는 콘텐츠 마케팅, 게임 아트와 시각 표현을 포함한 참여 프로젝트 목록입니다. 첫 번째 CONTENTS MARKETING 항목에서 브랜드·리서치·콘텐츠·SNS·SPOT:ON·NØISE 전체를 둘러볼 수 있습니다. DRAWING은 캐릭터·배경·소품 디자인과 스터디를 모은 아카이브입니다.",
+      "answer": "VOYAGER, 부산드롭, SK플래닛 주관 부산 관광 콘텐츠 프로젝트와 게임 아트·전시 작업을 볼 수 있습니다. 프로젝트 목록에서는 연도별로 필터링할 수 있습니다.",
       "keywords": [
+        "프로젝트",
+        "프로젝트로 이동",
         "프로젝트 목록",
         "참여 프로젝트",
         "게임 아트",
@@ -309,58 +317,57 @@
       ],
       "buttons": [
         {
-          "label": "게임 프로젝트",
+          "label": "VOYAGER: AI IDOL",
+          "next": "site_voyager"
+        },
+        {
+          "label": "BUSAN DROP",
+          "next": "site_busan_drop"
+        },
+        {
+          "label": "부산 관광 콘텐츠 / 서비스 / 마케팅",
+          "next": "site_marketing"
+        },
+        {
+          "label": "게임 프로젝트·전시",
           "next": "site_games"
         },
         {
-          "label": "드로잉·원화",
-          "next": "site_drawing"
-        },
-        {
-          "label": "마케팅 프로젝트",
-          "next": "site_marketing"
+          "label": "자주 묻는 질문",
+          "next": "faq"
         }
       ],
       "links": [
         {
-          "label": "PROJECT 목록",
+          "label": "프로젝트 목록 열기",
           "href": "art.html"
-        },
-        {
-          "label": "DRAWING 목록",
-          "href": "drawing.html"
         }
       ]
     },
     "site_drawing": {
-      "answer": "드로잉 아카이브에는 캐릭터 디자인, 월드 맵, 별모래 사막·바람 둥지 숲·마녀의 성·봄꽃 저택의 배경과 소품, 제작 과정이 등록되어 있습니다. 인물·캐릭터 크로키와 정물·인물·풍경 컬러 스터디도 확인 가능한 작업입니다. 공개 자료가 없는 항목은 추가 설명을 제공하지 않는 원칙입니다.",
+      "answer": "드로잉에는 웹소설 표지, 캐주얼 게임 콘셉트 아트 포트폴리오, 크로키와 컬러 스터디가 있습니다.",
       "keywords": [
         "드로잉",
         "drawing",
-        "원화",
-        "크로키",
-        "스터디",
-        "월드 맵",
-        "배경 디자인",
-        "바람 둥지 숲"
+        "원화"
       ],
       "buttons": [
         {
-          "label": "프로젝트 목록",
-          "next": "site_works"
+          "label": "그냥, 많이: 웹소설 표지",
+          "next": "drawing_cover"
+        },
+        {
+          "label": "캐주얼 게임 콘셉트 아트",
+          "next": "site_drawing_1"
+        },
+        {
+          "label": "크로키·컬러 스터디",
+          "next": "site_drawing_2"
         }
       ],
       "links": [
         {
-          "label": "디자인 포트폴리오",
-          "href": "project.html?collection=drawing&project=1"
-        },
-        {
-          "label": "크로키·컬러 스터디",
-          "href": "project.html?collection=drawing&project=2"
-        },
-        {
-          "label": "DRAWING 전체 보기",
+          "label": "드로잉 목록 열기",
           "href": "drawing.html"
         }
       ]
@@ -524,6 +531,10 @@
         {
           "label": "참여율 계산",
           "next": "rate"
+        },
+        {
+          "label": "자주 묻는 질문",
+          "next": "faq"
         }
       ],
       "links": [
@@ -665,7 +676,7 @@
       ]
     },
     "site_art_5": {
-      "answer": "2025 넥슨 대학생 게임잼 재밌넥 프로젝트 안내입니다. 힘내라! 교통쨩 — 페이퍼플리즈와 테트리스의 장르를 결합한 퍼즐 인디게임. 2일간의 게임잼에서 2D 아트 리소스 제작에 참여했습니다. 등록된 참여 역할은 2D 아트 리소스 제작입니다. 작업 기간은 2025.07 – 2025.07 (2일)입니다.",
+      "answer": "2025 넥슨 대학생 게임잼 재밌넥에서 제작한 ‘힘내라! 교통쨩’은 페이퍼플리즈와 테트리스의 장르를 결합한 퍼즐 인디게임입니다. 2025년 7월에 열린 이틀간의 게임잼에서 2D 아트 리소스 제작에 참여했습니다.",
       "keywords": [
         "2025 넥슨 대학생 게임잼 재밌넥"
       ],
@@ -827,6 +838,259 @@
           "href": "art.html"
         }
       ]
+    },
+    "about_skills": {
+      "answer": "그래픽 작업에는 Photoshop, Illustrator, CLIP STUDIO PAINT, Blender, Figma를, 영상 작업에는 Premiere Pro와 After Effects를 사용합니다. AI 제작 도구와 브라우저 도구도 About에서 확인할 수 있습니다. 자격증은 GTQ 1급과 2종 보통 자동차운전면허입니다.",
+      "keywords": [
+        "기술",
+        "스킬",
+        "자격증",
+        "GTQ",
+        "사용 도구"
+      ],
+      "buttons": [
+        {
+          "label": "어바웃 메뉴",
+          "next": "site_profile"
+        }
+      ],
+      "links": [
+        {
+          "label": "About에서 보기",
+          "href": "about.html"
+        }
+      ]
+    },
+    "about_education": {
+      "answer": "상명대학교 디지털콘텐츠전공이며, About에 표시된 학점은 4.21 / 4.5입니다.",
+      "keywords": [
+        "학력",
+        "상명대학교",
+        "학점",
+        "디지털콘텐츠전공"
+      ],
+      "buttons": [
+        {
+          "label": "어바웃 메뉴",
+          "next": "site_profile"
+        }
+      ],
+      "links": [
+        {
+          "label": "About에서 보기",
+          "href": "about.html"
+        }
+      ]
+    },
+    "about_activities": {
+      "answer": "제 27회 상명대학교 디지털콘텐츠전공 졸업전시준비위원회 부위원장으로 전반적인 전시 운영을 맡았습니다. 판도라큐브는 대학생 게임 개발 연합 동아리로, 인디게임 프로젝트 4개에 참여했습니다. 펜촉에서는 동아리 개설 및 운영, 초기 활동 커리큘럼 구성, 현업자 멘토링 연결을 맡았습니다.",
+      "keywords": [
+        "활동",
+        "동아리",
+        "판도라큐브",
+        "펜촉",
+        "졸업전시준비위원회"
+      ],
+      "buttons": [
+        {
+          "label": "어바웃 메뉴",
+          "next": "site_profile"
+        }
+      ],
+      "links": [
+        {
+          "label": "About에서 보기",
+          "href": "about.html"
+        }
+      ]
+    },
+    "about_awards": {
+      "answer": "About의 수상 내역에는 2024학년도 2학기 오름피날레 교내 활동 우수사례 선정, 2024학년도 캡스톤디자인 경진대회 입선, 2023 BIC Rookie Division EXCELLENCE IN CASUAL 수상, 2022 대학혁신 사례영상 경진대회가 있습니다.",
+      "keywords": [
+        "수상",
+        "오름피날레",
+        "캡스톤",
+        "BIC 수상"
+      ],
+      "buttons": [
+        {
+          "label": "어바웃 메뉴",
+          "next": "site_profile"
+        }
+      ],
+      "links": [
+        {
+          "label": "About에서 보기",
+          "href": "about.html"
+        }
+      ]
+    },
+    "about_publications": {
+      "answer": "실크로드를 중심으로 중등 역사 교육용 에듀테인먼트 콘텐츠 개발을 연구했고, 안동 하회탈을 활용한 게임 홍보 콘텐츠를 기획했습니다.",
+      "keywords": [
+        "논문",
+        "연구 실적",
+        "실크로드",
+        "하회탈"
+      ],
+      "buttons": [
+        {
+          "label": "어바웃 메뉴",
+          "next": "site_profile"
+        }
+      ],
+      "links": [
+        {
+          "label": "About에서 보기",
+          "href": "about.html"
+        }
+      ]
+    },
+    "about_training": {
+      "answer": "SK플래닛의 AI 활용 로컬 특화 관광 콘텐츠·서비스 과정에서 AI 콘텐츠 제작과 로컬 관광을 배우고 있습니다. 컴투스 멘토링 스쿨 3기에서는 TA·아트 직무 특강과 현업 멘토링을 통해 게임 제작 실무와 진로를 탐색했습니다.",
+      "keywords": [
+        "교육",
+        "훈련",
+        "멘토링",
+        "컴투스",
+        "수강"
+      ],
+      "buttons": [
+        {
+          "label": "어바웃 메뉴",
+          "next": "site_profile"
+        }
+      ],
+      "links": [
+        {
+          "label": "About에서 보기",
+          "href": "about.html"
+        }
+      ]
+    },
+    "about_contact": {
+      "answer": "전화·이메일과 블로그 ‘최씨 청년 취준 기록’은 About의 연락처 영역에서 확인할 수 있습니다.",
+      "keywords": [
+        "연락처",
+        "전화",
+        "이메일",
+        "블로그"
+      ],
+      "buttons": [
+        {
+          "label": "어바웃 메뉴",
+          "next": "site_profile"
+        }
+      ],
+      "links": [
+        {
+          "label": "About에서 보기",
+          "href": "about.html"
+        }
+      ]
+    },
+    "site_voyager": {
+      "answer": "VOYAGER는 AI 아이돌 프로젝트입니다. 프로젝트 페이지에서 영상, 디스코그래피, 멤버 프로필과 사진, 세계관을 확인할 수 있습니다.",
+      "keywords": [
+        "voyager",
+        "보이저",
+        "ai 아이돌"
+      ],
+      "buttons": [
+        {
+          "label": "프로젝트 메뉴",
+          "next": "site_works"
+        }
+      ],
+      "links": [
+        {
+          "label": "VOYAGER 보기",
+          "href": "voyager.html"
+        }
+      ]
+    },
+    "site_busan_drop": {
+      "answer": "부산드롭은 부산 쇼핑과 팝업 이벤트를 찾고 일정을 정리하는 앱입니다. 서비스 소개에는 조사, 정보구조, 디자인, 모바일 화면의 사용자 경험 테스트 전후 비교가 있으며 프레젠테이션 디자인도 볼 수 있습니다.",
+      "keywords": [
+        "부산드롭",
+        "부산드랍",
+        "busan drop"
+      ],
+      "buttons": [
+        {
+          "label": "프로젝트 메뉴",
+          "next": "site_works"
+        }
+      ],
+      "links": [
+        {
+          "label": "서비스 소개",
+          "href": "busan-drop.html"
+        },
+        {
+          "label": "프레젠테이션 디자인",
+          "href": "busan-drop-presentation.html"
+        }
+      ]
+    },
+    "drawing_cover": {
+      "answer": "Drawing 목록에 등록된 웹소설 표지 작업입니다. 제목은 ‘그냥, 많이: 웹소설 표지’입니다.",
+      "keywords": [
+        "그냥 많이",
+        "웹소설 표지"
+      ],
+      "buttons": [
+        {
+          "label": "드로잉 메뉴",
+          "next": "site_drawing"
+        }
+      ],
+      "links": [
+        {
+          "label": "Drawing 목록",
+          "href": "drawing.html"
+        }
+      ]
+    },
+    "site_drawing_1": {
+      "answer": "캐주얼 게임 콘셉트 아트 포트폴리오입니다. 캐릭터, 월드 맵, 별모래 사막·바람 둥지 숲·마녀의 성·봄꽃 저택의 배경 및 소품과 제작 과정을 볼 수 있습니다.",
+      "keywords": [
+        "캐주얼 게임 콘셉트 아트",
+        "월드 맵",
+        "바람 둥지 숲"
+      ],
+      "buttons": [
+        {
+          "label": "드로잉 메뉴",
+          "next": "site_drawing"
+        }
+      ],
+      "links": [
+        {
+          "label": "콘셉트 아트 포트폴리오 보기",
+          "href": "project.html?collection=drawing&project=1"
+        }
+      ]
+    },
+    "site_drawing_2": {
+      "answer": "인물·캐릭터 크로키와 정물·인물·풍경 컬러 스터디를 모은 작업입니다.",
+      "keywords": [
+        "스터디",
+        "크로키",
+        "컬러 스터디"
+      ],
+      "buttons": [
+        {
+          "label": "드로잉 메뉴",
+          "next": "site_drawing"
+        }
+      ],
+      "links": [
+        {
+          "label": "스터디 보기",
+          "href": "project.html?collection=drawing&project=2"
+        }
+      ]
     }
   },
   "catalogRevision": 1,
@@ -842,6 +1106,9 @@
     "report.html": "site_reports",
     "sns.html": "site_sns",
     "spoton.html": "site_spoton",
-    "noise.html": "site_noise"
+    "noise.html": "site_noise",
+    "voyager.html": "site_voyager",
+    "busan-drop.html": "site_busan_drop",
+    "busan-drop-presentation.html": "site_busan_drop"
   }
 }

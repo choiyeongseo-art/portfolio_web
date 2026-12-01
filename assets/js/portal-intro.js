@@ -12,16 +12,19 @@
   const canvas = overlay.querySelector('canvas');
   const ctx = canvas.getContext('2d', { alpha: false });
   if (!ctx) { overlay.remove(); return; }
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--pf-accent').trim() || '#00dfff';
   const content = [...document.body.children].filter(el => el !== overlay && /^(A|HEADER|MAIN|FOOTER)$/.test(el.tagName));
   const previousInert = content.map(el => el.inert);
   content.forEach(el => { el.inert = true; });
-  let width, height, frame, ambient, tint, finished = false;
+  let width, height, frame, ambient, tint, cornerRadius, finished = false;
   const duration = 1.45;
   const points = new Float64Array(32);
   const start = performance.now();
   const clamp = x => Math.max(0, Math.min(1, x));
+  const ease = x => x * x * (3 - 2 * x);
   function resize() {
     width = innerWidth; height = innerHeight;
+    cornerRadius = Math.hypot(width * .5, height * .5);
     const dpr = Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
@@ -51,11 +54,35 @@
   function render(now) {
     try {
       const t = (now - start) / 1000;
-      if (t >= duration) { finish(); return; }
+      if (t >= duration) {
+        ctx.fillStyle = '#050505';
+        ctx.fillRect(0, 0, width, height);
+        finish();
+        return;
+      }
       ctx.fillStyle = '#f3fbff'; ctx.fillRect(0, 0, width, height);
       const cx = width * .5, cy = height * .47;
       ctx.fillStyle = ambient; ctx.fillRect(0, 0, width, height);
+      // Extend the opaque part past the corners so the fade starts on solid black.
+      const spread = clamp((t - .22) / (duration - .22));
+      const feather = cornerRadius * .22;
+      const spreadRadius = (cornerRadius + feather) * ease(spread);
+      const solidEdge = spreadRadius > 0 ? Math.max(0, 1 - feather / spreadRadius) : 0;
+      const spreadOpacity = ease(clamp(spread / .24));
+      if (spread > 0) {
+        const shadow = ctx.createRadialGradient(cx, height * .5, 0, cx, height * .5, spreadRadius);
+        ctx.save();
+        ctx.globalAlpha = spreadOpacity;
+        shadow.addColorStop(0, '#050505');
+        shadow.addColorStop(solidEdge, '#050505');
+        shadow.addColorStop(solidEdge + (1 - solidEdge) * .55, 'rgba(5, 5, 5, .48)');
+        shadow.addColorStop(1, 'rgba(5, 5, 5, 0)');
+        ctx.fillStyle = shadow;
+        ctx.fillRect(0, 0, width, height);
+        ctx.restore();
+      }
       const entry = clamp(t / .22);
+      const exit = ease(clamp((duration - t) / .2));
       // Increasing travel speed makes the nested frames rush past the viewer.
       const progress = t / duration;
       const travel = progress * 1.332 + progress * progress * 1.574;
@@ -79,10 +106,11 @@
         const depth = ((i / 24 - travel % 1 + 1) % 1);
         const scale = .09 / (depth + .023);
         const size = unit * scale;
-        const alpha = clamp((1 - depth) * 1.3) * clamp(depth * 22) * entry;
+        const alpha = clamp((1 - depth) * 1.3) * clamp(depth * 22) * entry * exit;
         if (size > Math.max(width, height) * 2.5) continue;
+        const rotation = Math.sin(t * .9) * .035 * (1 - depth);
         ctx.save(); ctx.translate(cx, cy);
-        ctx.rotate(Math.sin(t * .9) * .035 * (1 - depth));
+        ctx.rotate(rotation);
         ctx.scale(size, size);
         ctx.strokeStyle = tint;
         ctx.globalAlpha = alpha * .14;
@@ -91,11 +119,21 @@
         ctx.globalAlpha = alpha * .9;
         ctx.lineWidth = Math.max(.7, scale * 1.8) / size;
         ctx.stroke(contour);
+        if (spreadRadius > 0) {
+          // Convert the screen center into the contour's rotated, scaled coordinates.
+          const offset = (height * .5 - cy) / size;
+          const centerX = Math.sin(rotation) * offset;
+          const centerY = Math.cos(rotation) * offset;
+          const neon = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, spreadRadius / size);
+          neon.addColorStop(0, accent);
+          neon.addColorStop(solidEdge, accent);
+          neon.addColorStop(1, 'transparent');
+          ctx.strokeStyle = neon;
+          ctx.globalAlpha = alpha * spreadOpacity;
+          ctx.stroke(contour);
+        }
         ctx.restore();
       }
-      // A soft white wash resolves into the page, avoiding a hard scene cut.
-      ctx.fillStyle = `rgba(255,255,255,${clamp((t - 1.12) / .33)})`;
-      ctx.fillRect(0, 0, width, height);
       frame = requestAnimationFrame(render);
     } catch { finish(); }
   }

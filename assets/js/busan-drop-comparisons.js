@@ -5,12 +5,16 @@
       screen: details.parentElement,
       summary: details.querySelector('summary'),
     }));
-  let active = null;
+  const revealed = new WeakSet();
   let frame;
-  function setOpen(panel, open, keepPosition) {
-    if (panel.details.open === open) return;
+  panels.forEach(({ details, summary }) => {
+    summary.addEventListener('click', () => revealed.add(details));
+  });
+
+  function openPanel(panel, keepPosition) {
+    if (panel.details.open) return;
     if (!keepPosition) {
-      panel.details.open = open;
+      panel.details.open = true;
       return;
     }
 
@@ -20,7 +24,7 @@
     const previousHeight = details.getBoundingClientRect().height;
     root.classList.add('comparison-scroll-compensating');
     details.classList.add('comparison-snap');
-    panel.details.open = open;
+    details.open = true;
     const delta = details.getBoundingClientRect().height - previousHeight;
     if (delta) window.scrollBy({ top: delta, behavior: 'instant' });
     window.requestAnimationFrame(() => {
@@ -39,11 +43,9 @@
         && (!following || following.screen.getBoundingClientRect().top > height * .5);
     }) ?? null;
 
-    if (next === active) return;
-    const previous = active;
-    active = next;
-    if (previous) setOpen(previous, false, previous.summary.getBoundingClientRect().bottom <= height * .5);
-    if (next) setOpen(next, true, next.summary.getBoundingClientRect().bottom <= 0);
+    if (!next || revealed.has(next.details)) return;
+    revealed.add(next.details);
+    openPanel(next, next.summary.getBoundingClientRect().bottom <= 0);
   }
 
   function scheduleUpdate() {

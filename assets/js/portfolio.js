@@ -47,11 +47,14 @@ document.querySelectorAll('a.project-card[href]').forEach(card => {
   if (entry.imageNotice || entry.textCover) {
     const cover = document.createElement('div');
     cover.className = 'project-text-cover';
-    const category = document.createElement('span');
-    category.textContent = entry.coverLabel || (entry.genre ? `LIVE SERVICE GAME / ${entry.genre}` : 'LIVE SERVICE GAME');
+    if (entry.coverLabel) {
+      const category = document.createElement('span');
+      category.textContent = entry.coverLabel;
+      cover.append(category);
+    }
     const name = document.createElement('strong');
     name.textContent = entry.title;
-    cover.append(category, name);
+    cover.append(name);
     card.querySelector('.square').replaceChildren(cover);
   }
   if ((entry.thumbnail || entry.images?.length) && !card.querySelector('[data-custom-cover]')) {
@@ -73,6 +76,15 @@ if (archiveGrid && document.querySelector('#portfolio-nav a[aria-current="page"]
     const years = period?.match(/\d{4}/g)?.map(Number);
     return years?.length === 1 ? [years[0], years[0]] : years?.length === 2 ? years : null;
   };
+  cards.forEach(card => {
+    const range = yearsFor(card);
+    if (!range) return;
+    const [start, end] = range;
+    const tag = document.createElement('span');
+    tag.className = 'project-year-tag';
+    tag.textContent = start === end ? String(start) : `${start}–${end}`;
+    card.querySelector('.project-caption h2').before(tag);
+  });
   const matchesYear = (card, year) => {
     const range = yearsFor(card);
     return year === 'all' || Boolean(range && Number(year) >= range[0] && Number(year) <= range[1]);

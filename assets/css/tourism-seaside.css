@@ -47,7 +47,6 @@ body .marketing-hero h1.hero-title{font-family:var(--font-display);font-weight:8
 .tourism-original-palette .section--soft{background:var(--color-brand-sub)}
 .tourism-original-palette .archive-link:is(:hover,:focus-visible){color:var(--color-ink);background:var(--color-brand-main)}
 .tourism-original-palette .site-footer{background:var(--color-ink);color:var(--color-brand-sub)}
-.tourism-original-palette .chat-launcher{background:var(--color-ink);color:var(--color-white);border-color:var(--color-brand-main)}
 .tourism-original-palette .chat-header{background:var(--color-brand-sub)}
 .tourism-original-palette .chat-header h2,
 .tourism-original-palette .chat-header button{color:var(--color-ink)}

@@ -1,0 +1,97 @@
+:root {
+  --interaction-accent: var(--pf-accent, var(--noise-blue, var(--accent, var(--blue, var(--color-support, #74bffa)))));
+  --interaction-ink: #101820;
+}
+
+/* Keep media and icon controls intact while making their hit area visible. */
+:is(button, [role="button"], input[type="button"], input[type="submit"], summary,
+    a.button, a.text-link, a.case-view, a.wide-button, a.back-link, a.previs-open):not(.chat-launcher):not(:disabled):not([aria-disabled="true"]):focus-visible {
+  outline: 2px solid var(--interaction-accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  :where(:root:not([data-native-hover])) :is(button, [role="button"], input[type="button"], input[type="submit"], summary,
+      a.button, a.text-link, a.case-view, a.wide-button, a.back-link, a.previs-open,
+      a.cardnews-cover, a.feature-media, a.app-store-link):not(.chat-launcher):not(:disabled):not([aria-disabled="true"]):hover {
+    filter: brightness(1.08);
+
+    &:not(:focus-visible) {
+      outline: var(--interaction-hover-outline, 2px solid var(--interaction-accent));
+      outline-offset: 2px;
+    }
+  }
+
+  :where(:root:not([data-native-hover])) .project-grid > a.project-card:hover > .square {
+    outline: 2px solid var(--interaction-accent);
+    outline-offset: -2px;
+  }
+
+  :where(:root:not([data-native-hover])) :is(#portfolio-nav, .site-nav, .archive-footer-links, .contents-profile-links)
+  a[href]:not([aria-disabled="true"]):hover {
+    text-decoration: underline;
+    text-decoration-color: var(--interaction-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: .35em;
+  }
+
+  :where(:root:not([data-native-hover])) :is(.text-link, .button, .wide-button, .previs-open):not(:disabled):not([aria-disabled="true"]):hover,
+  :where(:root:not([data-native-hover])) .case-view:not([aria-current="page"]):hover .case-view-button,
+  :where(:root:not([data-native-hover])) .filter-button:not(.is-active):not(:disabled):hover {
+    background-color: var(--interaction-accent);
+    color: var(--interaction-ink);
+  }
+}
+
+.project-grid > a.project-card:focus-visible {
+  outline: none;
+}
+
+.project-grid > a.project-card:focus-visible > .square {
+  outline: 2px solid var(--interaction-accent);
+  outline-offset: -2px;
+}
+
+.chat-launcher:focus-visible {
+  outline: none;
+}
+
+.chat-launcher:focus-visible > img {
+  filter: drop-shadow(0 0 1px var(--interaction-accent)) drop-shadow(0 0 3px var(--interaction-accent));
+}
+
+@media (hover: hover) {
+  :where(:root:not([data-native-hover])) .chat-launcher:hover > img {
+    filter: drop-shadow(0 0 1px var(--interaction-accent)) drop-shadow(0 0 3px var(--interaction-accent));
+  }
+}
+
+:is(.text-link, .button, .wide-button, .previs-open):not(:disabled):not([aria-disabled="true"]):focus-visible {
+  background-color: var(--interaction-accent);
+  color: var(--interaction-ink);
+}
+
+.text-link:focus-visible > span,
+:where(:root:not([data-native-hover])) .text-link:hover > span {
+  color: inherit;
+}
+
+:is(button, [role="button"], a.button, a.text-link, a.wide-button):not(:disabled):not([aria-disabled="true"]):active {
+  filter: brightness(.86);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .text-link > span {
+    transition: translate 160ms ease;
+  }
+
+  .text-link:focus-visible > span {
+    translate: 3px -2px;
+  }
+
+  @media (hover: hover) {
+    :where(:root:not([data-native-hover])) .text-link:hover > span {
+      translate: 3px -2px;
+    }
+  }
+}

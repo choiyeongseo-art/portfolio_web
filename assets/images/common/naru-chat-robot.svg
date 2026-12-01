@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="shell" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#a3e7ff"/>
+      <stop offset="1" stop-color="#43a9e8"/>
+    </linearGradient>
+  </defs>
+  <path fill="#66c9f5" d="M16 22C7 22 4 16 8 13c-3-5 3-10 7-7 3-4 10-1 10 5l1 8zm32 0c9 0 12-6 8-9 3-5-3-10-7-7-3-4-10-1-10 5l-1 8z"/>
+  <rect x="4" y="30" width="9" height="15" rx="4" fill="#239bd2"/>
+  <rect x="51" y="30" width="9" height="15" rx="4" fill="#239bd2"/>
+  <rect x="9" y="15" width="46" height="44" rx="16" fill="url(#shell)" stroke="#b8efff" stroke-width="1.5"/>
+  <rect x="15" y="29" width="34" height="23" rx="9" fill="#102a42"/>
+  <rect x="21" y="35" width="6" height="10" rx="3" fill="#e0faff"/>
+  <rect x="37" y="35" width="6" height="10" rx="3" fill="#e0faff"/>
+  <path d="M29 46q3 3 6 0" fill="none" stroke="#9deaff" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M39 24q5-7 8-3-2 0-1 2 1 2 4 0-1 5-6 2l-2-1z" fill="#fff"/>
+</svg>
