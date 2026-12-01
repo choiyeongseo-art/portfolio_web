@@ -144,12 +144,15 @@ if (brandTabs.length && brandPanels.length) {
 
 const carousels = document.querySelectorAll("[data-carousel]");
 
-document.querySelectorAll("[data-cardnews-open]").forEach((cover) => {
-  const dialog = document.getElementById(cover.dataset.cardnewsOpen);
+const cardnewsTriggers = [...document.querySelectorAll("[data-cardnews-open]")];
+document.querySelectorAll(".cardnews-dialog[id]").forEach((dialog) => {
+  const triggers = cardnewsTriggers.filter((trigger) => trigger.dataset.cardnewsOpen === dialog.id);
+  if (!triggers.length) return;
   const track = dialog.querySelector(".cardnews-swipe-track");
   const arrows = [...dialog.querySelectorAll("[data-swipe-step]")];
   let drag;
   let pressedBackdrop;
+  let opener;
   const currentSlide = () => Math.round(track.scrollLeft / track.clientWidth);
   const updateArrows = () => {
     arrows.forEach((arrow) => {
@@ -164,12 +167,13 @@ document.querySelectorAll("[data-cardnews-open]").forEach((cover) => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     track.scrollTo({ left: slide * track.clientWidth, behavior: reduceMotion ? "instant" : "smooth" });
   };
-  cover.addEventListener("click", () => {
+  triggers.forEach((trigger) => trigger.addEventListener("click", () => {
+    opener = trigger;
     dialog.showModal();
     track.scrollLeft = 0;
     track.focus({ preventScroll: true });
     updateArrows();
-  });
+  }));
   arrows.forEach((arrow) => arrow.addEventListener("click", () => {
     goToSlide(currentSlide() + Number(arrow.dataset.swipeStep));
   }));
@@ -202,7 +206,7 @@ document.querySelectorAll("[data-cardnews-open]").forEach((cover) => {
   dialog.addEventListener("click", (event) => {
     if (pressedBackdrop && event.target === dialog) dialog.close();
   });
-  dialog.addEventListener("close", () => cover.focus());
+  dialog.addEventListener("close", () => opener?.focus());
 });
 
 const shortformDialog = document.getElementById("shortform-player");

@@ -8,7 +8,7 @@
   <title>Contents · NARU studio &amp; BUSAN</title>
   <link rel="icon" href="assets/images/common/naru-wave.svg" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="assets/css/reset.css?v=dd05135085"><link rel="stylesheet" href="assets/css/variables.css?v=48916cc799"><link rel="stylesheet" href="assets/css/common.css?v=archive-footer"><link rel="stylesheet" href="assets/css/pages.css?v=taste-visit-pill"><link rel="stylesheet" href="assets/css/responsive.css?v=bc4f5a0952">
-  <script src="assets/js/main.js?v=shortform-popup" defer></script>
+  <script src="assets/js/main.js?v=contents-highlights" defer></script>
   <script src="assets/js/taste-gallery.js?v=3dcae88742" defer></script>
   <link rel="stylesheet" href="assets/css/main-headings.css?v=2b70dc718a">
   <link rel="stylesheet" href="assets/css/chatbot.css?v=c975e8141b">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="assets/css/tourism-seaside.css?v=compact-archive">
 <script src="assets/js/media-loading.js?v=3bf5dde5a5" defer></script>
   <link rel="stylesheet" href="assets/css/tourism-fonts.css?v=shared-title-band">
-  <link rel="stylesheet" href="assets/css/contents-profile.css?v=white-gallery">
+  <link rel="stylesheet" href="assets/css/contents-profile.css?v=highlights">
 </head>
 <body id="page-top">
   <a class="skip-link" href="#main-content">본문 바로가기</a>
@@ -42,7 +42,7 @@
       </div>
       <section class="contents-profile filterable-content" data-category="cardnews instatoon video" aria-labelledby="contents-profile-title">
         <div class="contents-profile-main">
-          <img class="contents-profile-avatar" src="assets/images/contents/naru-instagram-avatar.png" width="188" height="188" alt="" loading="lazy">
+          <img class="contents-profile-avatar" src="assets/images/contents/naru-instagram-avatar.webp" width="188" height="188" alt="" loading="lazy">
           <div>
             <h2 id="contents-profile-title">naru.studio.busan</h2>
             <p class="contents-profile-handle">나루와 취향들</p>
@@ -54,15 +54,30 @@
           </div>
         </div>
         <div class="contents-profile-details">
+          <button class="contents-profile-highlight" type="button" data-cardnews-open="december-popup-dialog" aria-haspopup="dialog" aria-controls="december-popup-dialog">
+            <img src="assets/images/contents/december-popup-01.webp" width="106" height="106" alt="" loading="lazy">
+            <span>2026 팝업 전시</span>
+          </button>
           <a class="contents-profile-highlight" href="https://choiyeongseo-art.github.io/naru-taste-house/#home" target="_blank" rel="noopener noreferrer">
             <img src="assets/images/contents/naru-instagram-highlight.png" width="106" height="106" alt="" loading="lazy">
-            <span>나의 취향방 ↗</span>
+            <span>취향 테스트</span>
           </a>
         </div>
       </section>
+      <dialog id="december-popup-dialog" class="cardnews-dialog" aria-label="부산 12월 팝업 전시 신상 2곳 총정리">
+        <button type="button" class="cardnews-arrow cardnews-arrow--prev" data-swipe-step="-1" aria-label="이전 장" hidden></button>
+        <button type="button" class="cardnews-arrow cardnews-arrow--next" data-swipe-step="1" aria-label="다음 장" hidden></button>
+        <div class="cardnews-swipe-track" tabindex="0">
+          <img loading="lazy" src="assets/images/contents/december-popup-01.webp" alt="1장. 부산 12월 팝업 전시 신상 2곳 총정리" width="1080" height="1350" decoding="async" draggable="false">
+          <img loading="lazy" src="assets/images/contents/december-popup-02.webp" alt="2장. 호빵맨의 겨울빵학 팝업스토어, 서면 삼정타워 7층" width="1080" height="1350" decoding="async" draggable="false">
+          <img loading="lazy" src="assets/images/contents/december-popup-03.webp" alt="3장. 명탐정 코난 TV 방송 30주년 기념 전시, 서면 삼정타워 8층" width="1080" height="1350" decoding="async" draggable="false">
+          <img loading="lazy" src="assets/images/contents/december-popup-04.webp" alt="4장. 나루와 취향들 팔로우 안내" width="1080" height="1350" decoding="async" draggable="false">
+        </div>
+      </dialog>
       <div class="content-stack">
 
         <div class="cardnews-cover-grid filterable-content" data-category="cardnews">
+          <button class="cardnews-cover" type="button" data-cardnews-open="december-popup-dialog" aria-haspopup="dialog" aria-controls="december-popup-dialog" aria-label="부산 12월 팝업 전시 신상 2곳 총정리"><img src="assets/images/contents/december-popup-01.webp" alt="" width="1080" height="1350" decoding="async" loading="lazy"><span class="cardnews-cover-mark" aria-hidden="true"></span></button>
           <button class="cardnews-cover" type="button" data-cardnews-open="brand-intro-title-dialog" aria-haspopup="dialog" aria-controls="brand-intro-title-dialog" aria-label="부산에서 만나는 취향들"><img src="assets/images/contents/brand-intro-01.webp" alt="1장. 부산에서 즐기는 다양한 취향과 네 캐릭터 소개" width="1080" height="1350" decoding="async" srcset="assets/images/contents/brand-intro-01.webp 1080w" loading="lazy" sizes="33vw"><span class="cardnews-cover-mark" aria-hidden="true"></span></button>
           <dialog id="brand-intro-title-dialog" class="cardnews-dialog" aria-label="부산에서 만나는 취향들">
             <button type="button" class="cardnews-arrow cardnews-arrow--prev" data-swipe-step="-1" aria-label="이전 장" hidden></button>
