@@ -164,7 +164,8 @@ body > header.case-nav { view-transition-name: busan-header; }
 }
 .presentation-slide a { display: block; background: var(--light-gray); outline-offset: 3px; }
 .presentation-slide img,
-.presentation-cover { display: block; width: 100%; height: auto; }
+.presentation-cover,
+.presentation-film { display: block; width: 100%; height: auto; }
 .presentation-slide p { margin: .35rem 0 0; color: #555; font-size: .8rem; font-variant-numeric: tabular-nums; text-align: right; }
 .presentation-slides[data-mode="horizontal"] {
   display: flex;

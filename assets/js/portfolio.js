@@ -28,8 +28,10 @@ document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date
 const params = new URLSearchParams(location.search);
 const collection = params.get('collection') === 'art' ? 'art' : 'drawing';
 const rawNumber = Number(params.get('project'));
-const projectCount = collection === 'art' ? Math.max(...Object.keys(projects).filter(key => key.startsWith('art-')).map(key => Number(key.split('-')[1]))) : 2;
-const number = Number.isInteger(rawNumber) && rawNumber >= 1 && rawNumber <= projectCount ? rawNumber : 1;
+const projectNumbers = Object.keys(projects)
+  .filter(key => key.startsWith(collection + '-'))
+  .map(key => Number(key.split('-')[1]));
+const number = projectNumbers.includes(rawNumber) ? rawNumber : 1;
 const label = collection === 'art' ? 'PROJECT' : 'DRAWING';
 const pad = value => String(value).padStart(2, '0');
 const current = projects[`${collection}-${number}`];
@@ -170,8 +172,8 @@ if (document.querySelector('#project-title')) {
   document.querySelectorAll('#portfolio-nav a').forEach(link => {
     if (link.getAttribute('href') === `${collection}.html`) link.setAttribute('aria-current', 'page');
   });
-  document.querySelector('#previous-project').href = `project.html?collection=${collection}&project=${number === 1 ? projectCount : number - 1}`;
-  document.querySelector('#next-project').href = `project.html?collection=${collection}&project=${number === projectCount ? 1 : number + 1}`;
+  document.querySelector('#previous-project').href = `project.html?collection=${collection}&project=${projectNumbers.at(projectNumbers.indexOf(number) - 1)}`;
+  document.querySelector('#next-project').href = `project.html?collection=${collection}&project=${projectNumbers[(projectNumbers.indexOf(number) + 1) % projectNumbers.length]}`;
   if (current?.achievements) {
     const section = document.createElement('section');
     section.className = 'project-achievements';

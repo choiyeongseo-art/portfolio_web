@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "title": "포트폴리오 안내",
   "subtitle": "등록된 페이지와 콘텐츠로 안내하는 도우미",
   "fallback": "등록된 안내를 찾지 못했어요. 아래 메뉴를 선택해주세요.",
@@ -275,7 +275,7 @@
       ],
       "links": [
         {
-          "label": "ABOUT 전체 보기",
+          "label": "ABOUT 바로 가기",
           "href": "about.html"
         }
       ]
@@ -473,7 +473,7 @@
       ],
       "links": [
         {
-          "label": "CONTENTS 전체 보기",
+          "label": "CONTENTS 바로 가기",
           "href": "contents.html"
         }
       ]
@@ -834,7 +834,7 @@
       ],
       "links": [
         {
-          "label": "PROJECT 전체 보기",
+          "label": "PROJECT 바로 가기",
           "href": "art.html"
         }
       ]

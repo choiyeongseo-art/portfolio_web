@@ -110,8 +110,21 @@ window.portfolioProjects = {
       "poster": "assets/images/art/project-01/thumbnail.webp"
     }
   },
+  "art-11": {
+    "title": "POP! Puff Parade",
+    "cardTitle": "게임 홍보 콘텐츠: POP! Puff Parade",
+    "coverLabel": "게임 홍보 콘텐츠",
+    "description": "가상 게임의 캐릭터, 배경, UI를 디자인하고 2D 원화를 스토리 영상과 AR 월드맵 탐험으로 확장한 관람객 참여형 게임 홍보 콘텐츠.",
+    "textCover": true,
+    "tasks": [
+      "가상 게임의 캐릭터, 배경, UI 디자인",
+      "2D 원화를 활용한 스토리 영상",
+      "AR 월드맵 탐험"
+    ]
+  },
   "art-2": {
     "title": "헬로키티 스윗파티",
+    "cardTitle": "원화 외주: 헬로키티 스윗파티",
     "genre": "SNG",
     "description": "라이브 서비스 SNG 게임. 캐릭터와 배경을 위한 리소스 채색 작업에 참여했습니다.",
     "period": "2023.05 – 2026.10",
@@ -125,6 +138,7 @@ window.portfolioProjects = {
   },
   "art-3": {
     "title": "두근두근 레스토랑",
+    "cardTitle": "원화 외주: 두근두근 레스토랑",
     "genre": "SNG",
     "description": "라이브 서비스 SNG 게임. 배경 프랍 리소스 제작 및 채색 작업에 참여했습니다.",
     "period": "2023.10 – 2024.10",
@@ -137,6 +151,7 @@ window.portfolioProjects = {
   },
   "art-4": {
     "title": "라테일",
+    "cardTitle": "원화 외주: 라테일",
     "description": "라이브 서비스 게임. 일러스트 배경과 인게임 배경 프랍 리소스 채색 작업에 참여했습니다.",
     "period": "2023.09 – 2024.08",
     "role": "일러스트 배경 · 인게임 배경 프랍 리소스 채색",

@@ -32,6 +32,11 @@
   const title = el('h2', '', '포트폴리오 안내');
   const close = button('닫기 ×', () => setOpen(false));
   header.append(title, close);
+  const body = el('div', 'chat-body');
+  const history = el('details', 'chat-history');
+  history.hidden = true;
+  const historyMessages = el('div', 'chat-history-messages');
+  history.append(el('summary', '', '이전 대화'), historyMessages);
   const log = el('div', 'chat-log');
   log.hidden = true;
   log.setAttribute('role', 'log'); log.setAttribute('aria-label', '대화 내용'); log.setAttribute('aria-live', 'polite');
@@ -47,7 +52,8 @@
   send.setAttribute('aria-label', '전송');
   send.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 2 9.5 14.5M22 2l-8 20-4.5-7.5L2 10l20-8Z"/></svg>';
   inputForm.append(input, send);
-  panel.append(header, log, options, navigation, inputForm);
+  body.append(history, log, options);
+  panel.append(header, body, navigation, inputForm);
   document.body.append(launcher, panel);
   let data, state, refreshing = false, lastFetched = -Infinity;
   function save() {
@@ -57,7 +63,7 @@
   function setOpen(open) {
     panel.hidden = !open; launcher.setAttribute('aria-expanded', String(open));
     if (state) { state.open = open; save(); }
-    if (open) { input.focus(); log.scrollTop = log.scrollHeight; } else launcher.focus();
+    if (open) { input.focus({preventScroll:true}); } else launcher.focus();
     if (open && data) refreshData();
   }
   function fresh() { return {version:data.version, node:'home', messages:[], open:!panel.hidden}; }
@@ -81,14 +87,20 @@
   function render() {
     const messages = state.messages.filter(m => m.role !== 'bot' || m.text !== data.nodes.home.answer);
     log.hidden = !messages.length;
-    log.replaceChildren(...messages.map(m => el('p', 'chat-message chat-message--' + m.role, m.text)));
+    const createMessage = m => el('p', 'chat-message chat-message--' + m.role, m.text);
+    const recentCount = messages.at(-1)?.role === 'bot' && messages.at(-2)?.role === 'user' ? 2 : 1;
+    const earlier = messages.slice(0, -recentCount);
+    history.hidden = !earlier.length;
+    history.open = false;
+    historyMessages.replaceChildren(...earlier.map(createMessage));
+    log.replaceChildren(...messages.slice(-recentCount).map(createMessage));
     options.replaceChildren();
     const node = data.nodes[state.node];
     const file = location.pathname.split('/').pop() || 'index.html';
     const query = new URLSearchParams(location.search);
     const projectGuide = 'site_' + query.get('collection') + '_' + query.get('project');
     const guide = file === 'project.html' && Object.hasOwn(data.nodes,projectGuide) ? projectGuide : data.pageGuides?.[file];
-    if (guide && Object.hasOwn(data.nodes,guide)) {
+    if (guide && guide !== state.node && Object.hasOwn(data.nodes,guide)) {
       const context = button('현재 페이지 안내 ↗', () => visit(guide,'현재 페이지 안내'));
       context.className = 'chat-context'; options.append(context);
     }
@@ -109,7 +121,7 @@
     navigation.append(button(data.controls.reset, () => {
       state = fresh(); input.value = ''; save(); render();
     }));
-    log.scrollTop = log.scrollHeight;
+    body.scrollTop = 0;
   }
   const normalize = value => value.normalize('NFKC').toLocaleLowerCase('ko').replace(/[\s\p{P}\p{S}]/gu, '');
   inputForm.addEventListener('submit', event => {
