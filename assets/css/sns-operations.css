@@ -1,0 +1,52 @@
+.sns-banner-description { margin: 12px 0 0; max-width: 62ch; line-height: 1.6; }
+
+.sns-tools {
+  display: grid;
+  gap: clamp(28px, 5vw, 56px);
+  padding-block: clamp(24px, 4vw, 44px) clamp(32px, 6vw, 72px);
+}
+
+.sns-tool-heading h2 { margin: 0; line-height: 1.25; }
+.sns-tool-heading h2 { font-size: clamp(21px, 3vw, 32px); }
+.sns-tool-heading p { margin: 8px 0 0; }
+
+.sns-tool {
+  overflow: hidden;
+  border: 1px solid #cbdde8;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.sns-tool-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: clamp(16px, 3vw, 28px);
+}
+
+.sns-tool-heading .sns-tool-stage {
+  margin: 0 0 6px;
+  color: #365d78;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.sns-tool-heading a {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid #cbdde8;
+  border-radius: 8px;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.sns-tool iframe {
+  display: block;
+  width: 100%;
+  height: clamp(480px, 80vh, 820px);
+  border: 0;
+  border-top: 1px solid #cbdde8;
+  background: #f4f8fa;
+}

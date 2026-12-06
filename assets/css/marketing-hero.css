@@ -37,3 +37,19 @@
     height: calc(100dvh - 94px);
   }
 }
+
+.marketing-hero-logos {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 4vw, 36px);
+  margin-block: clamp(18px, 3vw, 32px) 0;
+}
+
+.marketing-hero-logos img {
+  display: block;
+  width: auto;
+  height: clamp(44px, 6vw, 64px);
+  object-fit: contain;
+}
